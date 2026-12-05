@@ -6,6 +6,14 @@ Matrix::Matrix(std::size_t rows, std::size_t cols):
     cols_{cols},
     data_(rows * cols, 0.0) {}
 
+std::size_t Matrix::getrows() {
+    return rows_;
+}
+
+std::size_t Matrix::getcols() {
+    return cols_;
+}
+
 double& Matrix::operator()(std::size_t row, std::size_t col) {
     if (row < rows_ && col < cols_) {
         return data_[row * cols_ + col];
@@ -66,6 +74,31 @@ Matrix& Matrix::operator+=(const Matrix& other) {
             (*this)(i, j) += other(i, j);
         }
     }
+    return *this;
+}
+
+Matrix Matrix::operator*(const Matrix& other) const {
+    if (cols_ != other.rows_) {
+        throw std::invalid_argument("Cannot be multiplied");
+    }
+    Matrix c(rows_, other.cols_);
+    for (std::size_t i{}; i < rows_; ++i) {
+        for (std::size_t j{}; j < other.cols_; ++j) {
+            for (std::size_t k{}; k < cols_; ++k) {
+                c(i, j) += (*this)(i, k) * other(k, j);
+            }
+        }
+    }
+    return c;
+}
+
+Matrix& Matrix::operator*=(const Matrix& other) {
+    if (cols_ != other.rows_) {
+        throw std::invalid_argument("Cannot be multiplied");
+    }
+    Matrix c = *this * other;
+
+    *this = std::move(c);
     return *this;
 }
 
