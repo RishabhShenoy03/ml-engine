@@ -2,6 +2,7 @@
 #include <cstddef>
 #include <vector>
 #include <stdexcept>
+#include <initializer_list>
 
 class Matrix {
 private:
@@ -11,9 +12,13 @@ private:
 
 public:
     Matrix(std::size_t rows, std::size_t cols);
+    Matrix(std::initializer_list<std::initializer_list<double>> list);
 
     double& operator()(std::size_t row, std::size_t col);
-
-
+    const double& operator()(std::size_t row, std::size_t col) const;
+    
+    
+    Matrix operator+(const Matrix& other) const ;
+    Matrix& operator+=(const Matrix& other);
 
 };
